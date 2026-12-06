@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mindscape Island — 3D Floating Island Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-DCjn96WQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-Ju9RuxI7.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Floating 3D orb labels container -->
+      <div id="labels-layer"></div>
+
+      <!-- Top HUD -->
+      <header class="hud-top-wrap">
+        <div class="hud-top">
+          <div class="hud-left">
+            <div class="pill brand-pill">
+              <span class="pulse-dot"></span>
+              <span class="brand-name">mindscape</span>
+              <span class="divider">·</span>
+              <span id="orb-count">0 / 18 orbs</span>
+            </div>
+
+            <div class="pill stats-pill">
+              <div class="stat-item">
+                <span class="stat-label">SCORE</span>
+                <span id="score-val" class="stat-value">0</span>
+              </div>
+              <div class="stat-sep"></div>
+              <div class="stat-item">
+                <span class="stat-label">COMBO</span>
+                <span id="combo-val" class="stat-value">x1</span>
+              </div>
+              <div class="stat-sep"></div>
+              <div class="aether-wrap">
+                <span class="stat-label">AETHER</span>
+                <div class="aether-bar">
+                  <div id="aether-fill" class="aether-fill"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="pill search-pill">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search any node by keyword..."
+                autocomplete="off"
+              />
+              <button id="search-clear" class="icon-btn hidden" title="Clear search">×</button>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="pill view-tabs">
+              <button class="view-tab" data-view="room">Room</button>
+              <button class="view-tab active" data-view="island">Island</button>
+              <button class="view-tab" data-view="mindmap">Mind Map</button>
+            </div>
+            <button id="btn-rtx" class="pill action-pill active" title="Toggle RTX Bloom &amp; Reflections">
+              RTX: ON
+            </button>
+            <button id="btn-place-block" class="pill action-pill" title="Place Aether Sky Block (B)">
+              Block [B]
+            </button>
+            <button id="btn-connect" class="pill action-pill" title="Link two collected orbs for bonus synergy">
+              Connect
+            </button>
+            <button id="btn-add-node" class="pill icon-pill" title="Create a new custom orb">+</button>
+            <button id="btn-panel-toggle" class="pill action-pill" title="Toggle Inspector &amp; Quests">
+              Quests
+            </button>
+            <button id="btn-audio" class="pill icon-pill" title="Toggle Audio">🔊</button>
+          </div>
+        </div>
+
+        <!-- Active Quest Banner / Prompt -->
+        <div id="quest-toast" class="quest-toast">
+          <span class="quest-badge">QUEST</span>
+          <span id="quest-text">Explore the island &amp; collect your first Memory Orb!</span>
+        </div>
+      </header>
+
+      <!-- Interaction Prompt -->
+      <div id="interact-prompt" class="interact-prompt hidden">
+        <kbd>F</kbd> <span id="interact-text">Collect Memory Orb</span>
+      </div>
+
+      <!-- Right Side Inspector / Quests / Upgrades Drawer -->
+      <aside id="side-panel" class="side-panel closed">
+        <div class="panel-header">
+          <div>
+            <div id="panel-subtitle" class="panel-subtitle">Mindscape Hub</div>
+            <h2 id="panel-title" class="panel-title">Quests &amp; Upgrades</h2>
+          </div>
+          <button id="btn-close-panel" class="icon-btn" title="Close panel">×</button>
+        </div>
+
+        <div class="panel-tabs">
+          <button class="panel-tab active" data-tab="quests">Quests</button>
+          <button class="panel-tab" data-tab="inspector">Inspector</button>
+          <button class="panel-tab" data-tab="upgrades">Upgrades</button>
+        </div>
+
+        <div id="tab-quests" class="panel-body"></div>
+        <div id="tab-inspector" class="panel-body hidden"></div>
+        <div id="tab-upgrades" class="panel-body hidden"></div>
+      </aside>
+
+      <!-- Bottom HUD -->
+      <footer class="hud-bottom">
+        <div id="category-bar" class="pill category-bar"></div>
+        <div class="pill controls-bar">
+          <span><kbd>WASD</kbd> Move</span>
+          <span><kbd>Q</kbd>/<kbd>E</kbd> Up/Down</span>
+          <span><kbd>Space</kbd> Jump/Glide</span>
+          <span><kbd>Shift</kbd> Pulse</span>
+          <span><kbd>B</kbd> Place Block</span>
+          <span><kbd>F</kbd> Interact/Pet</span>
+        </div>
+      </footer>
+
+      <!-- Start Overlay -->
+      <div id="start-overlay" class="modal-overlay">
+        <div class="modal-card start-card">
+          <div class="logo-badge">MINDSCAPE ISLAND · VOXEL RTX</div>
+          <h1>Explore 4 Voxel Sky Islands</h1>
+          <p class="modal-desc">
+            Glide across <strong>4 Minecraft-style floating islands</strong> lit with RTX-style
+            bloom &amp; reflections. Recover <strong>18 Memory Orbs</strong>, pet roaming
+            <strong>voxel animals</strong>, open <strong>Treasure Chests</strong>, use the
+            <strong>Sky Telescope</strong> &amp; <strong>Aether Well</strong>, and build your own
+            sky bridges with <strong>B</strong>!
+          </p>
+          <div class="controls-grid">
+            <div class="ctrl-box"><kbd>WASD</kbd><span>Walk &amp; Fly</span></div>
+            <div class="ctrl-box"><kbd>Space</kbd><span>Jump &amp; Glide</span></div>
+            <div class="ctrl-box"><div><kbd>Q</kbd> / <kbd>E</kbd></div><span>Ascend / Descend</span></div>
+            <div class="ctrl-box"><kbd>B</kbd><span>Place Sky Block</span></div>
+            <div class="ctrl-box"><kbd>F</kbd><span>Pet / Open / Use</span></div>
+            <div class="ctrl-box"><kbd>Shift</kbd><span>Aether Pulse</span></div>
+          </div>
+          <button id="btn-start-game" class="primary-btn">Enter Floating Island</button>
+        </div>
+      </div>
+
+      <!-- Create Custom Orb Modal -->
+      <div id="add-modal" class="modal-overlay hidden">
+        <div class="modal-card small-card">
+          <h2>Launch New Memory Orb</h2>
+          <p class="modal-desc">Spawn a custom orb into orbit around your island to collect and link.</p>
+          <form id="add-orb-form" class="form-stack">
+            <label>
+              Title
+              <input id="new-orb-title" type="text" required maxlength="48" placeholder="e.g. Dream Island Prototype" />
+            </label>
+            <label>
+              Category
+              <select id="new-orb-cat">
+                <option value="Projects">Projects</option>
+                <option value="Research">Research</option>
+                <option value="Ideas">Ideas</option>
+                <option value="Conversations">Conversations</option>
+                <option value="Reflections">Reflections</option>
+                <option value="Knowledge Base">Knowledge Base</option>
+              </select>
+            </label>
+            <label>
+              Note / Excerpt
+              <textarea id="new-orb-note" rows="3" maxlength="220" placeholder="Short thought or memory..."></textarea>
+            </label>
+            <div class="modal-actions">
+              <button type="button" id="btn-cancel-add" class="secondary-btn">Cancel</button>
+              <button type="submit" class="primary-btn">Spawn Orb</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Victory Modal -->
+      <div id="victory-overlay" class="modal-overlay hidden">
+        <div class="modal-card start-card">
+          <div class="logo-badge victory-badge">FULL MIND AWAKENING</div>
+          <h1>Island Restored!</h1>
+          <p id="victory-summary" class="modal-desc">
+            You recovered every Memory Orb and illuminated the entire floating sanctuary.
+          </p>
+          <div class="modal-actions">
+            <button id="btn-continue-free" class="primary-btn">Keep Exploring (Free Roam)</button>
+            <button id="btn-restart-game" class="secondary-btn">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
