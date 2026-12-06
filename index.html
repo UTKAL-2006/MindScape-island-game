@@ -10,8 +10,8 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <script type="module" crossorigin src="/assets/index-DCjn96WQ.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Ju9RuxI7.css">
+    <script type="module" crossorigin src="/MindScape-island-game/assets/index-CIChNkSq.js"></script>
+    <link rel="stylesheet" crossorigin href="/MindScape-island-game/assets/index-CVM3kyFp.css">
   </head>
   <body>
     <div id="app">
@@ -19,6 +19,9 @@
 
       <!-- Floating 3D orb labels container -->
       <div id="labels-layer"></div>
+
+      <!-- First-Person Crosshair -->
+      <div id="crosshair" class="crosshair hidden">+</div>
 
       <!-- Top HUD -->
       <header class="hud-top-wrap">
@@ -76,8 +79,17 @@
             <button id="btn-rtx" class="pill action-pill active" title="Toggle RTX Bloom &amp; Reflections">
               RTX: ON
             </button>
-            <button id="btn-place-block" class="pill action-pill" title="Place Aether Sky Block (B)">
-              Block [B]
+            <button id="btn-fly" class="pill action-pill" title="Toggle Creative Free-Fly (C)">
+              Fly [C]
+            </button>
+            <button id="btn-fp" class="pill action-pill" title="Toggle 1st-Person Crosshair Camera (V)">
+              1st Person [V]
+            </button>
+            <button id="btn-sky" class="pill action-pill" title="Switch Sky Atmosphere">
+              Sky
+            </button>
+            <button id="btn-spawn-pet" class="pill action-pill" title="Spawn a Voxel Pet nearby">
+              + Pet
             </button>
             <button id="btn-connect" class="pill action-pill" title="Link two collected orbs for bonus synergy">
               Connect
@@ -123,38 +135,38 @@
         <div id="tab-upgrades" class="panel-body hidden"></div>
       </aside>
 
-      <!-- Bottom HUD -->
+      <!-- Bottom HUD: 9-Slot Minecraft Hotbar + Filters -->
       <footer class="hud-bottom">
+        <div id="hotbar" class="pill hotbar"></div>
         <div id="category-bar" class="pill category-bar"></div>
         <div class="pill controls-bar">
-          <span><kbd>WASD</kbd> Move</span>
-          <span><kbd>Q</kbd>/<kbd>E</kbd> Up/Down</span>
-          <span><kbd>Space</kbd> Jump/Glide</span>
-          <span><kbd>Shift</kbd> Pulse</span>
-          <span><kbd>B</kbd> Place Block</span>
-          <span><kbd>F</kbd> Interact/Pet</span>
+          <span><kbd>Click</kbd>/<kbd>X</kbd> Break</span>
+          <span><kbd>R-Click</kbd>/<kbd>B</kbd> Build</span>
+          <span><kbd>1-9</kbd> Block</span>
+          <span><kbd>C</kbd> Fly</span>
+          <span><kbd>V</kbd> 1st Person</span>
+          <span><kbd>F</kbd> Use/Pet</span>
         </div>
       </footer>
 
       <!-- Start Overlay -->
       <div id="start-overlay" class="modal-overlay">
         <div class="modal-card start-card">
-          <div class="logo-badge">MINDSCAPE ISLAND · VOXEL RTX</div>
-          <h1>Explore 4 Voxel Sky Islands</h1>
+          <div class="logo-badge">MINDSCAPE CRAFT · OPEN WORLD RTX</div>
+          <h1>Build, Destroy &amp; Explore 8 Sky Islands</h1>
           <p class="modal-desc">
-            Glide across <strong>4 Minecraft-style floating islands</strong> lit with RTX-style
-            bloom &amp; reflections. Recover <strong>18 Memory Orbs</strong>, pet roaming
-            <strong>voxel animals</strong>, open <strong>Treasure Chests</strong>, use the
-            <strong>Sky Telescope</strong> &amp; <strong>Aether Well</strong>, and build your own
-            sky bridges with <strong>B</strong>!
+            A full open-world Minecraft-style voxel sandbox lit with RTX bloom &amp; reflections!
+            <strong>Break any block</strong>, <strong>build castles &amp; sky bridges</strong> anywhere,
+            detonate <strong>TNT</strong>, spawn &amp; pet <strong>voxel animals</strong>, toggle
+            <strong>Creative Fly</strong>, and explore 8 floating islands.
           </p>
           <div class="controls-grid">
-            <div class="ctrl-box"><kbd>WASD</kbd><span>Walk &amp; Fly</span></div>
-            <div class="ctrl-box"><kbd>Space</kbd><span>Jump &amp; Glide</span></div>
-            <div class="ctrl-box"><div><kbd>Q</kbd> / <kbd>E</kbd></div><span>Ascend / Descend</span></div>
-            <div class="ctrl-box"><kbd>B</kbd><span>Place Sky Block</span></div>
-            <div class="ctrl-box"><kbd>F</kbd><span>Pet / Open / Use</span></div>
-            <div class="ctrl-box"><kbd>Shift</kbd><span>Aether Pulse</span></div>
+            <div class="ctrl-box"><div><kbd>Click</kbd> / <kbd>X</kbd></div><span>Break Any Block</span></div>
+            <div class="ctrl-box"><div><kbd>R-Click</kbd> / <kbd>B</kbd></div><span>Build Selected Block</span></div>
+            <div class="ctrl-box"><kbd>1-9</kbd><span>Select Hotbar Block</span></div>
+            <div class="ctrl-box"><kbd>C</kbd><span>Creative Free-Fly</span></div>
+            <div class="ctrl-box"><kbd>V</kbd><span>1st / 3rd Person</span></div>
+            <div class="ctrl-box"><kbd>F</kbd><span>Pet / Chest / Interact</span></div>
           </div>
           <button id="btn-start-game" class="primary-btn">Enter Floating Island</button>
         </div>
